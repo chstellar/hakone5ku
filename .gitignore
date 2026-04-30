@@ -1,4 +1,5 @@
 images/filed/
+export/
 *.out
 *.log
 *.synctex.gz
