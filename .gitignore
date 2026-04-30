@@ -1,0 +1,6 @@
+images/filed/
+*.out
+*.log
+*.synctex.gz
+*.aux
+*eng*

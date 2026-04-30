@@ -1,0 +1,1032 @@
+% !TEX program = xelatex
+\documentclass[12pt]{article}
+
+% Import the style template
+\input{short-template_chn.tex}
+
+\begin{document}
+% HEADER
+\MakeShortHeader
+  {箱根驿传第五区纪录跨世代比较}
+  {基于分段配速对齐的等效分析}
+  {} % tags
+
+\begin{KeyBox}
+    2006年以来，箱根驿传第五区 (五区) 先后经历三次重大赛道改制，各世代成绩由此互不相通. 官方至今未给出跨世代换算标准，民间比较则难免误读与臆测. 本文提出\Term{分段配速对齐法}，通过各选手在计时点的分段用时，将历史成绩折算至现行20.8公里赛道. 仍需强调，本文不试图做出任何选手应得或愧于山神之名的判断，而只希望为相关讨论留下一份有据可查的参照. 
+\end{KeyBox}
+
+% \tableofcontents
+\vspace{2em}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    font=\small,
+    erabox/.style={font=\tiny\itshape, color=keydark!70,
+                   align=left, anchor=west},
+    cphdr/.style={anchor=south, font=\scriptsize\bfseries,
+                  color=keydark, align=center},
+    tagL/.style={anchor=east, font=\bfseries\scriptsize,
+                 inner sep=2pt, rounded corners=2pt,
+                 text height=1.6ex, text depth=0.4ex},
+    tagR/.style={anchor=west, font=\bfseries\scriptsize,
+                 inner sep=2pt, rounded corners=2pt,
+                 text height=1.6ex, text depth=0.4ex},
+    rstar/.style={star, star points=5, star point ratio=2.3,
+                  fill=yellow!85!orange, draw=orange!85!red,
+                  line width=0.4pt, inner sep=1pt, minimum size=7pt},
+]
+
+% ── Layout ────────────────────────────────────────────────────
+\def\colgap{2.1}
+\def\rowgap{1.05}
+
+\pgfmathsetmacro{\colA}{0*\colgap}
+\pgfmathsetmacro{\colB}{1*\colgap}
+\pgfmathsetmacro{\colC}{2*\colgap}
+\pgfmathsetmacro{\colD}{3*\colgap}
+\pgfmathsetmacro{\colE}{4*\colgap}
+\pgfmathsetmacro{\colF}{5*\colgap}
+
+\pgfmathsetmacro{\ryOne}{4*\rowgap}
+\pgfmathsetmacro{\ryTwo}{3*\rowgap}
+\pgfmathsetmacro{\ryThree}{2*\rowgap}
+\pgfmathsetmacro{\ryFour}{1*\rowgap}
+\pgfmathsetmacro{\ryFive}{0*\rowgap}
+
+\pgfmathsetmacro{\Rone}{4*\rowgap}
+\pgfmathsetmacro{\Rtwo}{3*\rowgap}
+\pgfmathsetmacro{\Rthree}{2*\rowgap}
+\pgfmathsetmacro{\Rfour}{1*\rowgap}
+\pgfmathsetmacro{\Rfive}{0*\rowgap}
+
+\foreach \ry in {\ryOne, \ryThree, \ryFive}{
+    \fill[keybg!50, rounded corners=2pt]
+        ({-2.0}, {\ry-0.42})
+        rectangle ({\colF+2.0}, {\ry+0.42});
+}
+
+\node[anchor=east, font=\bfseries\small, color=keydark]
+    at ({-1.9}, \Rone) {1};
+\node[anchor=east, font=\bfseries\small, color=ink!45]
+    at ({-1.9}, \Rtwo) {2};
+\node[anchor=east, font=\bfseries\small, color=ink!45]
+    at ({-1.9}, \Rthree) {3};
+\node[anchor=east, font=\bfseries\small, color=ink!45]
+    at ({-1.9}, \Rfour) {4};
+\node[anchor=east, font=\bfseries\small, color=ink!45]
+    at ({-1.9}, \Rfive) {5};
+
+\node[anchor=west, font=\bfseries\small, color=keydark]
+    at ({\colF+1.9}, \Rone) {1};
+\node[anchor=west, font=\bfseries\small, color=ink!45]
+    at ({\colF+1.9}, \Rtwo) {2};
+\node[anchor=west, font=\bfseries\small, color=ink!45]
+    at ({\colF+1.9}, \Rthree) {3};
+\node[anchor=west, font=\bfseries\small, color=ink!45]
+    at ({\colF+1.9}, \Rfour) {4};
+\node[anchor=west, font=\bfseries\small, color=ink!45]
+    at ({\colF+1.9}, \Rfive) {5};
+
+\pgfmathsetmacro{\yhdr}{4*\rowgap+0.75}
+\node[cphdr] at (\colA, \yhdr) {函岭洞门\\3.5\,km};
+\node[cphdr] at (\colB, \yhdr) {大平台\\7.0\,km};
+\node[cphdr] at (\colC, \yhdr) {小涌园前\\11.7\,km};
+\node[cphdr] at (\colD, \yhdr) {芦之汤\\15.8\,km};
+\node[cphdr] at (\colE, \yhdr) {元箱根\\18.7\,km};
+\node[cphdr] at (\colF, \yhdr) {芦之湖\\20.8\,km};
+
+\foreach \xc in {\colA,\colB,\colC,\colD,\colE,\colF}{
+    \draw[gray!18, line width=0.4pt]
+        (\xc, {-0.5}) -- (\xc, {\yhdr-0.3});
+}
+
+% Wakabayashi: brandD!60  [4,4,4,5,5,4]
+\draw[brandD!60, line width=1.8pt, line cap=round]
+    (\colA,\Rfour) -- (\colB,\Rfour)
+    -- (\colC,\Rfour) -- (\colD,\Rfive) -- (\colE,\Rfive)
+    -- (\colF,\Rfour);
+
+% Kashiwabara: toyo  [2,1,3,3,4,5]
+\draw[toyo, line width=1.8pt, line cap=round]
+    (\colA,\Rtwo) -- (\colB,\Rone)
+    -- (\colC,\Rthree) -- (\colD,\Rthree) -- (\colE,\Rfour)
+    -- (\colF,\Rfive);
+
+% Imai: secblue  [5,5,5,4,3,2]
+\draw[secblue, line width=1.8pt, line cap=round]
+    (\colA,\Rfive) -- (\colB,\Rfive)
+    -- (\colC,\Rfive) -- (\colD,\Rfour) -- (\colE,\Rthree)
+    -- (\colF,\Rtwo);
+
+% Kamino: brandD  [1,2,2,2,2,3]
+\draw[brandD, line width=1.8pt, line cap=round]
+    (\colA,\Rone) -- (\colB,\Rtwo)
+    -- (\colC,\Rtwo) -- (\colD,\Rtwo) -- (\colE,\Rtwo)
+    -- (\colF,\Rthree);
+
+% Kuroda: keydark  [3,3,1,1,1,1]
+\draw[keydark, line width=1.8pt, line cap=round]
+    (\colA,\Rthree) -- (\colB,\Rthree)
+    -- (\colC,\Rone) -- (\colD,\Rone) -- (\colE,\Rone)
+    -- (\colF,\Rone);
+
+% Imai dots
+\foreach \xc/\ry in {
+    \colA/\Rfive, \colB/\Rfive,
+    \colC/\Rfive, \colD/\Rfour, \colE/\Rthree, \colF/\Rtwo}{
+    \fill[secblue] (\xc, \ry) circle (5pt);
+    \node[font=\bfseries\tiny, color=white] at (\xc, \ry) {};
+}
+
+% Kashiwabara dots
+\foreach \xc/\ry in {
+    \colA/\Rtwo, \colB/\Rone,
+    \colC/\Rthree, \colD/\Rthree, \colE/\Rfour, \colF/\Rfive}{
+    \fill[toyo] (\xc, \ry) circle (5pt);
+}
+
+% Kamino dots
+\foreach \xc/\ry in {
+    \colA/\Rone, \colB/\Rtwo,
+    \colC/\Rtwo, \colD/\Rtwo, \colE/\Rtwo, \colF/\Rthree}{
+    \fill[brandD] (\xc, \ry) circle (5pt);
+}
+
+% Wakabayashi dots
+\foreach \xc/\ry in {
+    \colA/\Rfour, \colB/\Rfour,
+    \colC/\Rfour, \colD/\Rfive, \colE/\Rfive, \colF/\Rfour}{
+    \fill[brandD!60] (\xc, \ry) circle (5pt);
+}
+
+% Kuroda dots
+\foreach \xc/\ry in {
+    \colA/\Rthree, \colB/\Rthree,
+    \colC/\Rone, \colD/\Rone, \colE/\Rone, \colF/\Rone}{
+    \fill[keydark] (\xc, \ry) circle (5pt);
+}
+
+% Name tags (right side, finish)
+\node[tagR, color=secblue,  fill=secblue!12]  at ({\colF+0.2}, \Rtwo)
+    {今井正人 \quad\tiny 1{:}08{:}54\, (等效) };
+\node[tagR, color=toyo, fill=keydark!8] at ({\colF+0.2}, \Rfive)
+    {柏原龙二 \quad\tiny 1{:}09{:}29\, (等效) };
+\node[tagR, color=brandD,   fill=brand!12]    at ({\colF+0.2}, \Rthree)
+    {神野大地 \quad\tiny 1{:}09{:}10\, (等效) };
+\node[tagR, color=brandD!60, fill=brandD!8]   at ({\colF+0.2}, \Rfour)
+    {若林宏树 \quad\tiny 1{:}09{:}11};
+\node[tagR, color=keydark,  fill=keybg]       at ({\colF+0.2}, \Rone)
+    {黒田朝日 \quad\tiny 1{:}07{:}16};
+
+\end{tikzpicture}
+\caption{候选山神在等效现行赛道各计时点排名变化图. }
+\end{figure}
+
+\newpage
+\section{引言}
+
+东京箱根间往复大学驿传竞走 ({箱根驿传}) 是一项为期两天、共十个区段的接力赛，全程217.1公里，连接东京市中心与箱根芦之湖. 其中五区尤为引人瞩目——选手需从小田原中继站出发，沿国道1号线攀升至海拔874米的山顶，再下行至芦之湖终点. 在此区段中逆转并破纪录夺冠的选手，往往被冠以\Term{山神} (\textit{山の神}) 之名传为佳话. 
+
+山神称号变得家喻户晓，关于山神判定标准的争议也随之而来. 2006年、2015年、2017年三次赛道改制，将官方成绩切割为数段难以互通的历史. 有说法认为，获得山神称号须达成至少两个条件：其一，刷新区间记录；其二，逆转获得往路冠军. 然而``刷新纪录''建立在统一不同世代纪录的基础上，相关讨论却往往缺少明确计算方法~\cite{hochi2025}，基于不准确信息的激烈争论也不在少数. 
+
+本文试图梳理箱根驿传81届以降第五区赛道变迁与成绩沿革，给出一套明确的跨世代纪录比较方案. 目的不在论定孰优孰劣，而仅希望为山神话题的讨论提供尽量透明的事实基础. 
+
+\section{箱根五区赛道沿革}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    cpline/.style={dashed, gray!55, line width=0.8pt},
+]
+
+\def\sc{0.52}
+\def\xF{23.4}
+\def\yD{8.7}
+\def\yA{7.2}
+\def\yAp{5.7}
+\def\yB{4.2}
+\def\yC{2.7}
+\def\bh{0.52}
+
+\pgfmathsetmacro{\sD}{(\xF - 20.9)*\sc}
+\pgfmathsetmacro{\sA}{(\xF - 23.4)*\sc}
+\pgfmathsetmacro{\sAp}{(\xF - 23.2)*\sc}
+\pgfmathsetmacro{\sB}{(\xF - 23.2)*\sc}
+\pgfmathsetmacro{\sC}{(\xF - 20.8)*\sc}
+
+\pgfmathsetmacro{\xOhiraD}{(7.0+2.5)*\sc}
+\pgfmathsetmacro{\xKowaD}{(11.7+2.5)*\sc}
+\pgfmathsetmacro{\xAshiD}{(15.8+2.5)*\sc}
+\pgfmathsetmacro{\xFinishD}{(20.9+2.5)*\sc}
+
+\pgfmathsetmacro{\xYumoto}{5.0*\sc}
+\pgfmathsetmacro{\xOhira}{9.4*\sc}
+\pgfmathsetmacro{\xKowa}{14.2*\sc}
+\pgfmathsetmacro{\xAshi}{18.2*\sc}
+\pgfmathsetmacro{\xMoto}{21.2*\sc}
+\pgfmathsetmacro{\xFinish}{23.4*\sc}
+
+\pgfmathsetmacro{\xYumotoB}{5.0*\sc}
+\pgfmathsetmacro{\xOhiraB}{9.6*\sc}
+\pgfmathsetmacro{\xKowaB}{14.2*\sc}
+\pgfmathsetmacro{\xAshiB}{18.4*\sc}
+\pgfmathsetmacro{\xMotoB}{21.2*\sc}
+\pgfmathsetmacro{\xFinishB}{23.2*\sc}
+
+\pgfmathsetmacro{\xYumotoC}{(2.5+2.6)*\sc}
+\pgfmathsetmacro{\xKanreiC}{(3.5+2.6)*\sc}
+\pgfmathsetmacro{\xOhiraC}{(7.0+2.6)*\sc}
+\pgfmathsetmacro{\xKowaC}{(11.7+2.6)*\sc}
+\pgfmathsetmacro{\xAshiC}{(15.8+2.6)*\sc}
+\pgfmathsetmacro{\xMotoC}{(18.7+2.6)*\sc}
+
+% ERA D (81st)
+\fill[brand!35, draw=brandD!60, line width=0.4pt]
+    ({\sD}, \yD) rectangle ({\xOhiraD}, {\yD+\bh});
+\fill[brand!55, draw=brandD!75, line width=0.4pt]
+    ({\xOhiraD}, \yD) rectangle ({\xKowaD}, {\yD+\bh});
+\fill[brand!78, draw=brandD!90, line width=0.4pt]
+    ({\xKowaD}, \yD) rectangle ({\xAshiD}, {\yD+\bh});
+\fill[keydark!60, draw=keydark!80, line width=0.4pt]
+    ({\xAshiD}, \yD) rectangle ({\xFinishD}, {\yD+\bh});
+
+\foreach \km/\xp in {0/2.5, 7.0/9.5, 11.7/14.2, 15.8/18.3, 20.9/23.4}{
+    \node[anchor=south, font=\tiny, color=brand!80] at ({\xp*\sc}, {\yD+\bh+0.02}) {\km};
+}
+
+% ERA A (82–90th official)
+\fill[accentD!15, draw=accentD!50, line width=0.4pt, dashed]
+    ({\sA}, \yA) rectangle ({(\xF-23.2)*\sc}, {\yA+\bh});
+\fill[accentD!22, draw=accentD!60, line width=0.4pt]
+    ({(\xF-23.2)*\sc}, \yA) rectangle ({2.6*\sc}, {\yA+\bh});
+\fill[pattern=north east lines, pattern color=accentD!50]
+    ({(\xF-23.2)*\sc}, \yA) rectangle ({2.6*\sc}, {\yA+\bh});
+\fill[brand!35, draw=brandD!60, line width=0.4pt]
+    ({2.6*\sc}, \yA) rectangle ({\xOhira}, {\yA+\bh});
+\fill[brand!55, draw=brandD!75, line width=0.4pt]
+    ({\xOhira}, \yA) rectangle ({\xKowa}, {\yA+\bh});
+\fill[brand!78, draw=brandD!90, line width=0.4pt]
+    ({\xKowa}, \yA) rectangle ({\xAshi}, {\yA+\bh});
+\fill[keydark!50, draw=keydark!70, line width=0.4pt]
+    ({\xAshi}, \yA) rectangle ({\xMoto}, {\yA+\bh});
+\fill[keydark!72, draw=keydark!90, line width=0.4pt]
+    ({\xMoto}, \yA) rectangle ({\xFinish}, {\yA+\bh});
+
+\foreach \km/\xp in {0/0, 5.0/5.0, 9.4/9.4, 14.2/14.2, 18.2/18.2, 21.2/21.2, 23.4/23.4}{
+    \node[anchor=south, font=\tiny, color=accentD!70] at ({\xp*\sc}, {\yA+\bh+0.02}) {\km};
+}
+
+% ERA A' (82–90th corrected)
+\fill[accentD!22, draw=accentD!60, line width=0.4pt]
+    ({\sAp}, \yAp) rectangle ({2.6*\sc}, {\yAp+\bh});
+\fill[pattern=north east lines, pattern color=accentD!50]
+    ({\sAp}, \yAp) rectangle ({2.6*\sc}, {\yAp+\bh});
+\fill[brand!35, draw=brandD!60, line width=0.4pt]
+    ({2.6*\sc}, \yAp) rectangle ({\xOhiraB}, {\yAp+\bh});
+\fill[brand!55, draw=brandD!75, line width=0.4pt]
+    ({\xOhiraB}, \yAp) rectangle ({\xKowaB}, {\yAp+\bh});
+\fill[brand!78, draw=brandD!90, line width=0.4pt]
+    ({\xKowaB}, \yAp) rectangle ({\xAshiB}, {\yAp+\bh});
+\fill[keydark!50, draw=keydark!70, line width=0.4pt]
+    ({\xAshiB}, \yAp) rectangle ({\xMotoB}, {\yAp+\bh});
+\fill[keydark!72, draw=keydark!90, line width=0.4pt]
+    ({\xMotoB}, \yAp) rectangle ({\xFinishB}, {\yAp+\bh});
+
+\foreach \km/\xp in {0/0.2, 5.0/5.0, 9.6/9.6, 14.2/14.2, 18.4/18.4, 21.2/21.2, 23.2/23.2}{
+    \node[anchor=south, font=\tiny, color=brand!80] at ({\xp*\sc}, {\yAp+\bh+0.02}) {\km};
+}
+
+% ERA B (91–92nd)
+\fill[accentD!22, draw=accentD!60, line width=0.4pt]
+    ({\sB}, \yB) rectangle ({2.6*\sc}, {\yB+\bh});
+\fill[pattern=north east lines, pattern color=accentD!50]
+    ({\sB}, \yB) rectangle ({2.6*\sc}, {\yB+\bh});
+\fill[brand!35, draw=brandD!60, line width=0.4pt]
+    ({2.6*\sc}, \yB) rectangle ({\xOhiraB}, {\yB+\bh});
+\fill[brand!55, draw=brandD!75, line width=0.4pt]
+    ({\xOhiraB}, \yB) rectangle ({\xKowaB}, {\yB+\bh});
+\fill[brand!78, draw=brandD!90, line width=0.4pt]
+    ({\xKowaB}, \yB) rectangle ({\xAshiB}, {\yB+\bh});
+\fill[keydark!50, draw=keydark!70, line width=0.4pt]
+    ({\xAshiB}, \yB) rectangle ({\xMotoB}, {\yB+\bh});
+\fill[keydark!72, draw=keydark!90, line width=0.4pt]
+    ({\xMotoB}, \yB) rectangle ({\xFinishB}, {\yB+\bh});
+
+\foreach \km/\xp in {0/0.2, 5.0/5.0, 9.6/9.6, 14.2/14.2, 18.4/18.4, 21.2/21.2, 23.2/23.2}{
+    \node[anchor=south, font=\tiny, color=brand!80] at ({\xp*\sc}, {\yB+\bh+0.02}) {\km};
+}
+
+% ERA C (93rd–)
+\fill[brand!35, draw=brandD!60, line width=0.4pt]
+    ({\sC}, \yC) rectangle ({\xOhiraC}, {\yC+\bh});
+\fill[brand!55, draw=brandD!75, line width=0.4pt]
+    ({\xOhiraC}, \yC) rectangle ({\xKowaC}, {\yC+\bh});
+\fill[brand!78, draw=brandD!90, line width=0.4pt]
+    ({\xKowaC}, \yC) rectangle ({\xAshiC}, {\yC+\bh});
+\fill[keydark!50, draw=keydark!70, line width=0.4pt]
+    ({\xAshiC}, \yC) rectangle ({\xMotoC}, {\yC+\bh});
+\fill[keydark!72, draw=keydark!90, line width=0.4pt]
+    ({\xMotoC}, \yC) rectangle ({\xFinish}, {\yC+\bh});
+
+\foreach \km/\xp in {0/2.6, 3.5/6.1, 7.0/9.6, 11.7/14.3, 15.8/18.4, 18.7/21.3, 20.8/23.4}{
+    \node[anchor=south, font=\tiny, color=keydark!70] at ({\xp*\sc}, {\yC+\bh+0.02}) {\km};
+}
+
+% Connection lines
+\draw[cpline] ({\xOhiraD}, {\yD})   -- ({\xOhira},  {\yA+\bh});
+\draw[cpline] ({\xOhira},  {\yA})   -- ({\xOhiraB},  {\yAp+\bh});
+\draw[cpline] ({\xOhiraB},  {\yAp})  -- ({\xOhiraB}, {\yB+\bh});
+\draw[cpline] ({\xOhiraB}, {\yB})   -- ({\xOhiraC}, {\yC+\bh});
+
+\draw[cpline] ({\xKowaD}, {\yD})   -- ({\xKowa},  {\yA+\bh});
+\draw[cpline] ({\xKowa},  {\yA})   -- ({\xKowaB},  {\yAp+\bh});
+\draw[cpline] ({\xKowaB},  {\yAp})  -- ({\xKowaB}, {\yB+\bh});
+\draw[cpline] ({\xKowaB}, {\yB})   -- ({\xKowaC}, {\yC+\bh});
+
+\draw[cpline] ({\xAshiD}, {\yD})   -- ({\xAshi},  {\yA+\bh});
+\draw[cpline] ({\xAshi},  {\yA})   -- ({\xAshiB},  {\yAp+\bh});
+\draw[cpline] ({\xAshiB},  {\yAp})  -- ({\xAshiB}, {\yB+\bh});
+\draw[cpline] ({\xAshiB}, {\yB})   -- ({\xAshiC}, {\yC+\bh});
+
+\draw[cpline] ({\xMoto},  {\yA})   -- ({\xMoto}, {\yAp+\bh});
+\draw[cpline] ({\xMoto},  {\yAp})  -- ({\xMotoB}, {\yB+\bh});
+\draw[cpline] ({\xMotoB}, {\yB})   -- ({\xMotoC}, {\yC+\bh});
+
+\draw[cpline] ({\xFinishD}, {\yD})  -- ({\xFinish},  {\yA+\bh});
+\draw[cpline] ({\xFinish},  {\yA})  -- ({\xFinishB}, {\yAp+\bh});
+\draw[cpline] ({\xFinishB}, {\yAp}) -- ({\xFinishB}, {\yB+\bh});
+\draw[cpline] ({\xFinishB}, {\yB})  -- ({\xFinish},  {\yC+\bh});
+
+\draw[accentD, thick, <->]
+    ({\sB}, {\yC-0.45}) -- ({2.6*\sc}, {\yC-0.45});
+\node[anchor=north, font=\tiny\bfseries, color=accentD, align=center]
+    at ({(\sB + 2.6*\sc)/2}, {\yC-0.45}) {第93届起删减2.4\,km};
+
+% Row labels
+\node[anchor=east, font=\scriptsize\bfseries, color=brandD, align=right]
+    at ({-0.05}, {\yD+\bh/2})  {第81届 (2005年) \\20.9\,km};
+\node[anchor=east, font=\scriptsize\bfseries, color=accentD!80, align=right]
+    at ({-0.05}, {\yA+\bh/2})  {第82--90届 (2006--2014年) \\官方 23.4\,km};
+\node[anchor=east, font=\scriptsize\bfseries, color=brandD, align=right]
+    at ({-0.05}, {\yAp+\bh/2}) {第82--90届 (2006--2014年) \\校正 23.2\,km};
+\node[anchor=east, font=\scriptsize\bfseries, color=brandD, align=right]
+    at ({-0.05}, {\yB+\bh/2})  {第91--92届 (2015--2016年) \\23.2\,km};
+\node[anchor=east, font=\scriptsize\bfseries, color=brandD, align=right]
+    at ({-0.05}, {\yC+\bh/2})  {第93届起 (2017年--) \\20.8\,km};
+
+% Checkpoint labels below
+\node[anchor=north, font=\tiny\bfseries, color=keydark, align=center]
+    at ({\xYumotoC}, {\yB-0.2}) {箱根汤本};
+\node[anchor=north, font=\tiny\bfseries, color=keydark, align=center]
+    at ({\xKanreiC}, {\yC-0.2}) {函岭洞门};
+\node[anchor=north, font=\tiny\bfseries, color=keydark, align=center]
+    at ({\xOhiraC}, {\yC-0.2}) {大平台};
+\node[anchor=north, font=\tiny\bfseries, color=keydark, align=center]
+    at ({\xKowaC}, {\yC-0.2}) {小涌园前};
+\node[anchor=north, font=\tiny\bfseries, color=keydark, align=center]
+    at ({\xAshiC}, {\yC-0.2}) {芦之汤};
+\node[anchor=north, font=\tiny\bfseries, color=keydark, align=center]
+    at ({\xMotoC}, {\yC-0.2}) {元箱根};
+\node[anchor=north, font=\tiny\bfseries, color=keydark, align=center]
+    at ({\xFinish}, {\yC-0.2}) {芦之湖};
+
+% Legend
+\def\lx{0.0}
+\def\ly{10.0}
+\def\lw{0.42}
+\def\lh{0.26}
+\def\lgap{0.12}
+
+\fill[accentD!22, draw=accentD!60, line width=0.4pt]
+    ({-1}, \ly) rectangle ({-1+\lw}, {\ly+\lh});
+\fill[pattern=north east lines, pattern color=accentD!50]
+    ({-1}, \ly) rectangle ({-1+\lw}, {\ly+\lh});
+\node[anchor=west, font=\tiny] at ({-1+\lw+\lgap}, {\ly+\lh/2})
+    {第93届起删减路段};
+
+\fill[accentD!15, draw=accentD!40, line width=0.4pt, dashed]
+    ({2.25}, \ly) rectangle ({2.25+\lw}, {\ly+\lh});
+\node[anchor=west, font=\tiny] at ({2.25+\lw+\lgap}, {\ly+\lh/2})
+    {测量误差};
+
+\fill[brand!55, draw=brandD!75, line width=0.4pt]
+    ({4.5}, \ly) rectangle ({4.5+\lw}, {\ly+\lh});
+\fill[brand!78, draw=brandD!90, line width=0.4pt]
+    ({5}, \ly) rectangle ({5+\lw}, {\ly+\lh});
+\node[anchor=west, font=\tiny] at ({5+\lw+\lgap}, {\ly+\lh/2}) {核心上坡段};
+
+\fill[keydark!50, draw=keydark!70, line width=0.4pt]
+    ({7.5}, \ly) rectangle ({7.5+\lw}, {\ly+\lh});
+\fill[keydark!72, draw=keydark!90, line width=0.4pt]
+    ({8}, \ly) rectangle ({8+\lw}, {\ly+\lh});
+\node[anchor=west, font=\tiny] at ({8+\lw+\lgap}, {\ly+\lh/2}) {下坡与平路段};
+
+\draw[cpline] ({10.5}, {\ly+\lh/2}) -- ({10.5+\lw}, {\ly+\lh/2});
+\node[anchor=west, font=\tiny] at ({10.5+\lw+\lgap}, {\ly+\lh/2}) {等效计时点};
+
+\end{tikzpicture}
+\caption{箱根驿传81届以降五区赛道演变示意图.}
+\label{fig:course-evolution}
+\end{figure}
+
+\subsection{2005年校正 (第81届) }
+五区距离从20.7公里修正为20.9公里~\cite{hakonesaijo}. 相关官方文件似未见于公开网络档案，早稻田大学的公告从侧面印证了这一修正~\cite{waseda}. 
+
+\subsection{2006年延长 (第82届) }
+四区由21.0公里缩短至18.5公里，五区相应由20.9公里延长至23.4公里，成为最长区段~\cite{hakonesaijo}；同样，官方文件似未见于公开网络档案. 此次改制令五区的战略分量陡然加重，山神称号的分量也随之增加. 
+
+\subsection{2015年绕行 (第91届) }
+函岭洞门隧道于2014年2月关闭，第91届起五区赛道被迫绕行~\cite{kgrr2014a}. 据非官方来源，绕行路线使实际距离增加了约20米~\cite{hochi2014}，官方文件似未见于公开网络档案. 通过在卫星图象上手动标注并采点进行平滑样条拟合，本文得出函岭洞门路线较原路段长约17米. 下文计算中以此为准. 
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{kanreido_fitted.png}
+\caption{平滑样条拟合显示函岭洞门绕行路段较原路段长约17米.}
+\end{figure}
+
+同期重新测量证实，第82至90届赛道实际长度约为23.2公里，此前使用的23.4公里存在并不准确~\cite{kgrr2014b}. 因此，第82至90届赛道除去函岭洞门绕行路段，可视为与第91至92届赛道等同. 
+
+\subsection{2017年删减 (第93届) }
+由于五区选手在加长赛道上屡屡出现低体温、低血糖等症状，加之五区对总成绩的影响过大，组委会将其缩短至20.8公里，削减路段归入四区~\cite{kgrr2016}. 此次改动将小田原附近的平坦路段删除，而上坡与下坡路段悉数保留. 
+
+% \newpage
+\section{箱根五区纪录沿革}
+\label{sec:records}
+
+% 图~\ref{fig:gantt}展示了本文所讨论的五位选手在五区的出场时间线，其中个人最佳成绩以金星标注~\cite{hakonesaijo}. 
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    scale=1,
+    runner/.style={font=\bfseries\small, color=keydark, align=center, anchor=north},
+    racebar/.style={fill=brand!78, draw=brandD!90, line width=0.5pt, rounded corners=1pt},
+    recordbar/.style={fill=accentD!85, draw=accentD!90, line width=0.7pt, rounded corners=1pt},
+    racelabel/.style={font=\small, color=ink!75, align=center},
+    timelabel/.style={font=\scriptsize, color=ink!60, align=right},
+    eraline/.style={dashed, gray!45, line width=0.6pt},
+    erabox/.style={font=\scriptsize\itshape, color=keydark!70, align=left, anchor=west},
+    rstar/.style={star, star points=5, star point ratio=2.3, fill=yellow!85!orange, draw=orange!85!red, line width=0.4pt, inner sep=1pt, minimum size=8pt},
+    bracket/.style={decoration={brace, amplitude=5pt, mirror}, decorate, thick, color=keydark!70},
+]
+
+\def\sy{0.6}
+\def\sx{2.2}
+\def\bw{1.4}
+\def\bhh{0.3}
+
+\def\xImai{0*\sx}
+\def\xKashi{1*\sx}
+\def\xKamino{2*\sx}
+\def\xWaka{3*\sx}
+\def\xKuro{4*\sx}
+\def\xLeg{5*\sx}
+
+\foreach \r/\y in {%
+  81/2005, 82/2006, 83/2007, 84/2008, 85/2009, 86/2010,
+  87/2011, 88/2012, 89/2013, 90/2014, 91/2015, 92/2016,
+  93/2017, 94/2018, 95/2019, 96/2020, 97/2021, 98/2022,
+  99/2023, 100/2024, 101/2025, 102/2026}{%
+    \pgfmathsetmacro{\yy}{(102-\r)*\sy}
+    \node[timelabel, anchor=east] at (-0.7, \yy)
+        {\r{\scriptsize\,届} (\y)};
+    \draw[gray!18, line width=0.3pt] (-0.65, \yy) -- (\xKuro+0.85, \yy);
+}
+
+\pgfmathsetmacro{\yEraTwo}{(102-82+0.5)*\sy}
+\pgfmathsetmacro{\yEraOne}{(102-91+0.5)*\sy}
+\pgfmathsetmacro{\yEraThree}{(102-93+0.5)*\sy}
+\draw[eraline] (-0.85, \yEraTwo) -- (\xKuro+0.9, \yEraTwo);
+\draw[eraline] (-0.85, \yEraOne) -- (\xKuro+0.9, \yEraOne);
+\draw[eraline] (-0.85, \yEraThree) -- (\xKuro+0.9, \yEraThree);
+
+\pgfmathsetmacro{\yEraOneTop}{(102-81)*\sy + 0.2}
+\pgfmathsetmacro{\yEraOneBot}{(102-81)*\sy - 0.2}
+\draw[bracket] (\xKuro+0.95, \yEraOneBot) -- (\xKuro+0.95, \yEraOneTop);
+\node[erabox] at (\xKuro+1.1, {(\yEraOneTop+\yEraOneBot)/2}) {第81届: 20.9\,km};
+
+\pgfmathsetmacro{\yEraTwoTop}{(102-82)*\sy}
+\pgfmathsetmacro{\yEraTwoBot}{(102-90)*\sy}
+\draw[bracket] (\xKuro+0.95, \yEraTwoBot) -- (\xKuro+0.95, \yEraTwoTop);
+\node[erabox] at (\xKuro+1.1, {(\yEraTwoTop+\yEraTwoBot)/2}) {82--90届: 23.2$^*$\,km};
+
+\pgfmathsetmacro{\yEraThreeTop}{(102-91)*\sy}
+\pgfmathsetmacro{\yEraThreeBot}{(102-92)*\sy}
+\draw[bracket] (\xKuro+0.95, \yEraThreeBot) -- (\xKuro+0.95, \yEraThreeTop);
+\node[erabox] at (\xKuro+1.1, {(\yEraThreeTop+\yEraThreeBot)/2}) {91--92届: 23.2\,km};
+
+\pgfmathsetmacro{\yEraFourTop}{(102-93)*\sy}
+\pgfmathsetmacro{\yEraFourBot}{(102-102)*\sy}
+\draw[bracket] (\xKuro+0.95, \yEraFourBot) -- (\xKuro+0.95, \yEraFourTop);
+\node[erabox] at (\xKuro+1.1, {(\yEraFourTop+\yEraFourBot)/2}) {93届起: 20.8\,km};
+
+\pgfmathsetmacro{\yH}{(102-80+1.0)*\sy}
+\node[runner] at (\xImai, \yH)   {今井正人};
+\node[runner] at (\xKashi, \yH)  {柏原龙二};
+\node[runner] at (\xKamino, \yH) {神野大地};
+\node[runner] at (\xWaka, \yH)   {若林宏树};
+\node[runner] at (\xKuro, \yH)   {黒田朝日};
+
+\newcommand{\rbar}[4]{%
+  \pgfmathsetmacro{\yctr}{(102-#2)*\sy}%
+  \pgfmathsetmacro{\ytop}{\yctr+\bhh}%
+  \pgfmathsetmacro{\ybot}{\yctr-\bhh}%
+  \pgfmathsetmacro{\xleft}{#1-\bw/2}%
+  \pgfmathsetmacro{\xright}{#1+\bw/2}%
+  \ifnum#3=1
+    \fill[recordbar] (\xleft, \ybot) rectangle (\xright, \ytop);
+    \node[racelabel, color=white] at (#1, \yctr) {#4};
+    \node[rstar] at (\xright, \ytop) {};
+  \else
+    \fill[racebar] (\xleft, \ybot) rectangle (\xright, \ytop);
+    \node[racelabel, color=white] at (#1, \yctr) {#4};
+  \fi
+}
+
+\rbar{\xImai}{81}{1}{1{:}09{:}12}
+\rbar{\xImai}{82}{0}{1{:}18{:}30}
+\rbar{\xImai}{83}{1}{1{:}18{:}05}
+
+\rbar{\xKashi}{85}{0}{1{:}17{:}18}
+\rbar{\xKashi}{86}{0}{1{:}17{:}08}
+\rbar{\xKashi}{87}{0}{1{:}17{:}53}
+\rbar{\xKashi}{88}{1}{1{:}16{:}39}
+
+\rbar{\xKamino}{91}{1}{1{:}16{:}15}
+\rbar{\xKamino}{92}{0}{1{:}19{:}17}
+
+\rbar{\xWaka}{98}{0}{1{:}10{:}46}
+\rbar{\xWaka}{100}{0}{1{:}09{:}32}
+\rbar{\xWaka}{101}{1}{1{:}09{:}11}
+
+\rbar{\xKuro}{102}{1}{1{:}07{:}16}
+
+\pgfmathsetmacro{\yEraFour}{(102-93-1)*\sy}
+\fill[racebar]   (\xImai-0.4, \yEraFour-3.225) rectangle (\xImai+0.2, \yEraFour-3.5);
+\node[anchor=west, font=\scriptsize, color=keydark] at (\xImai+0.4, \yEraFour-3.375) {五区出场记录};
+\fill[recordbar] (\xImai-0.4, \yEraFour-3.875) rectangle (\xImai+0.2, \yEraFour-4.125);
+\node[rstar, minimum size=6pt] at (\xImai+0.2, \yEraFour-3.875) {};
+\node[anchor=west, font=\scriptsize, color=keydark] at (\xImai+0.4, \yEraFour-4) {个人世代最佳};
+
+\end{tikzpicture}
+\caption{五位候选山神的五区出场时间线. }
+\label{fig:gantt}
+\end{figure}
+
+\section{方法}
+\label{sec:method}
+
+\subsection{问题描述}
+记某选手在历史赛道上的官方完赛时间为 $t^{(\text{old})}=\sum_{i=1}^{n} t_i^{(\text{old})}$，对应赛道总长 $s^{(\text{old})}=\sum_{i=1}^{n} s_i^{(\text{old})}$，其中下标$i$表示第$i$段赛道. 若选手在现行长度为 $s^{(\text{eq})}=\sum_{i=1}^{n} s_i^{(\text{eq})}$ 的赛道上参赛，求其等效完赛时间 $t^{(\text{eq})}$. 
+
+\subsection{分段配速对齐法}
+本方法假设选手在相同路段上的配速不随赛道总长变化而改变. 对于长为$s_i^{(\text{eq})}$的现行赛道第 $i$ 段与长为$s_i^{(\text{old})}$的历史赛道对应段，按比例缩放该段实际用时得到分段等效用时：
+\[
+t_i^{(\text{eq})} = t_i^{(\text{old})} \cdot \frac{s_i^{(\text{eq})}}{s_i^{(\text{old})}}
+\]
+总等效用时为各段等效用时之和：
+\[
+{t^{(\text{eq})} = \sum_{i=1}^{n} t_i^{(\text{eq})} = \sum_{i=1}^{n} t_i^{(\text{old})} \cdot \frac{s_i^{(\text{eq})}}{s_i^{(\text{old})}}}
+\]
+
+\textbf{示例：}某段在现行赛道上为4.4公里，历史赛道上为4.6公里，选手历史分段用时14:43，则等效现行用时为 $14\text{:}43 \times \frac{4.4}{4.6} \approx 14\text{:}05$. 
+
+该方法在保留各选手配速特征的同时，充分尊重地形与配速策略的异质性，对各段距离差异独立修正，从而减少赛道总长度变化对等效时间换算的系统性影响.
+
+\begin{NoteBox}[局限性说明]
+\vspace{-1.5em}
+\begin{enumerate}[leftmargin=1.2em, itemsep=2pt]
+\item \textbf{配速一致性假设：}本方法假设选手在相同地形上的配速与配速策略不受赛道总长影响. 实际上，额外的平坦路段可能造成过度疲劳，进而影响后续上坡表现；选手也可能因为爬坡段出现早晚而调整体能策略. 较长赛道上的选手成绩可能因此被低估. 
+
+\item \textbf{赛道一致性假设：}历史赛道与现行计时点之间可能并非完全吻合，未记录的路线变更及坡度差异会引入额外不确定性. 
+
+\item \textbf{装备差异：}日益精进的跑鞋技术使现行选手具有系统性优势，历史成绩可能被低估. 
+
+\item \textbf{计时点精度：}官方计时点距离仅精确至0.1公里. 
+\end{enumerate}
+\end{NoteBox}
+
+\section{结果}
+\subsection{跨世代排名}
+
+神野大地和柏原龙二在平坦路段和上坡初段领先；黒田朝日从小涌园前开始取得领先并始终保持. 今井正人从芦之汤至终点排名由末位跃升至第二，体现了其出色的后程和下坡能力. 斋藤将也中段表现强劲，但在上坡终段和下坡段排名明显下滑. 若林宏树在上坡中段排名下降，但凭借后程表现保持了其在第一计时点的排名. 
+
+\begin{table}[H]
+\centering
+\caption{按现行20.8公里赛道等效时间的候选山神跨世代排名}
+\label{tab:ranking}
+\renewcommand{\arraystretch}{1.4}
+\small
+\begin{tabular}{@{}clllcc@{}}
+\toprule
+\textbf{名次} & \textbf{选手} & \textbf{大学} & \textbf{年份} & \textbf{官方成绩} & \textbf{等效成绩} \\
+\midrule
+1 & 黒田朝日 & 青山学院大学 & 2026年 (第102届)  & 1:07:16 & \textbf{1:07:16} \\
+2 & 今井正人 & 顺天堂大学   & 2005年 (第81届)   & 1:09:12 & \textbf{${\sim}$1:08:54} \\
+3 & 神野大地 & 青山学院大学 & 2015年 (第91届)   & 1:16:15 & \textbf{${\sim}$1:09:10} \\
+4 & 若林宏树 & 青山学院大学 & 2025年 (第101届)  & 1:09:11 & \textbf{1:09:11} \\
+5 & 柏原龙二 & 东洋大学     & 2012年 (第88届)   & 1:16:39 & \textbf{${\sim}$1:09:29} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% \begin{Takeaway}
+% 以第82至90届赛道的校正距离23.2公里计算，柏原龙二的最佳等效成绩约为1:09:29 (第88届) ，位列第五. 今井正人2005年的等效成绩约为1:08:54，在所有世代中高居第二. 黒田朝日2026年的纪录一骑绝尘，较今井等效成绩领先约1分38秒. 
+% \end{Takeaway}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    font=\small,
+    erabox/.style={font=\tiny\itshape, color=keydark!70,
+                   align=left, anchor=west},
+    cphdr/.style={anchor=south, font=\scriptsize\bfseries,
+                  color=keydark, align=center},
+    tagL/.style={anchor=east, font=\bfseries\scriptsize,
+                 inner sep=2pt, rounded corners=2pt,
+                 text height=1.6ex, text depth=0.4ex},
+    tagR/.style={anchor=west, font=\bfseries\scriptsize,
+                 inner sep=2pt, rounded corners=2pt,
+                 text height=1.6ex, text depth=0.4ex},
+    rstar/.style={star, star points=5, star point ratio=2.3,
+                  fill=yellow!85!orange, draw=orange!85!red,
+                  line width=0.4pt, inner sep=1pt, minimum size=7pt},
+]
+
+\def\colgap{2.1}
+\def\rowgap{0.75}
+
+\pgfmathsetmacro{\colA}{0*\colgap}
+\pgfmathsetmacro{\colB}{1*\colgap}
+\pgfmathsetmacro{\colC}{2*\colgap}
+\pgfmathsetmacro{\colD}{3*\colgap}
+\pgfmathsetmacro{\colE}{4*\colgap}
+\pgfmathsetmacro{\colF}{5*\colgap}
+
+\pgfmathsetmacro{\Rone}{6*\rowgap}
+\pgfmathsetmacro{\Rtwo}{5*\rowgap}
+\pgfmathsetmacro{\Rthree}{4*\rowgap}
+\pgfmathsetmacro{\Rfour}{3*\rowgap}
+\pgfmathsetmacro{\Rfive}{2*\rowgap}
+\pgfmathsetmacro{\Rsix}{1*\rowgap}
+\pgfmathsetmacro{\Rseven}{0*\rowgap}
+
+\foreach \ry in {\Rone, \Rthree, \Rfive, \Rseven}{
+    \fill[keybg!50, rounded corners=2pt]
+        ({-2.0}, {\ry-0.32})
+        rectangle ({\colF+2.0}, {\ry+0.32});
+}
+
+\node[anchor=east, font=\bfseries\small, color=keydark]
+    at ({-1.9}, \Rone) {1};
+\node[anchor=east, font=\bfseries\small, color=ink!45]
+    at ({-1.9}, \Rtwo) {2};
+\node[anchor=east, font=\bfseries\small, color=ink!45]
+    at ({-1.9}, \Rthree) {3};
+\node[anchor=east, font=\bfseries\small, color=ink!45]
+    at ({-1.9}, \Rfour) {4};
+\node[anchor=east, font=\bfseries\small, color=ink!45]
+    at ({-1.9}, \Rfive) {5};
+\node[anchor=east, font=\bfseries\small, color=ink!45]
+    at ({-1.9}, \Rsix) {6};
+\node[anchor=east, font=\bfseries\small, color=ink!45]
+    at ({-1.9}, \Rseven) {7};
+
+\pgfmathsetmacro{\yhdr}{6*\rowgap+0.75}
+\node[cphdr] at (\colA, \yhdr) {函岭洞门\\3.5\,km};
+\node[cphdr] at (\colB, \yhdr) {大平台\\7.0\,km};
+\node[cphdr] at (\colC, \yhdr) {小涌园前\\11.7\,km};
+\node[cphdr] at (\colD, \yhdr) {芦之汤\\15.8\,km};
+\node[cphdr] at (\colE, \yhdr) {元箱根\\18.7\,km};
+\node[cphdr] at (\colF, \yhdr) {终点\\20.8\,km};
+
+\foreach \xc in {\colA,\colB,\colC,\colD,\colE,\colF}{
+    \draw[gray!18, line width=0.4pt]
+        (\xc, {-0.5}) -- (\xc, {\yhdr-0.3});
+}
+
+% Kashiwabara: toyo  [2,1,5,4,4,7]
+\draw[toyo, line width=1.8pt, line cap=round]
+    (\colA,\Rtwo) -- (\colB,\Rone)
+    -- (\colC,\Rfive) -- (\colD,\Rfour) -- (\colE,\Rfour)
+    -- (\colF,\Rseven);
+
+% Saito: josai!70  [6,5,3,2,6,6]
+\draw[josai!70, line width=1.8pt, line cap=round]
+    (\colA,\Rsix) -- (\colB,\Rfive)
+    -- (\colC,\Rthree) -- (\colD,\Rtwo) -- (\colE,\Rsix)
+    -- (\colF,\Rsix);
+
+% Yamamoto: josai  [5,6,4,6,7,5]
+\draw[josai, line width=1.8pt, line cap=round]
+    (\colA,\Rfive) -- (\colB,\Rsix)
+    -- (\colC,\Rfour) -- (\colD,\Rsix) -- (\colE,\Rseven)
+    -- (\colF,\Rfive);
+
+% Wakabayashi: brandD!60  [4,4,6,7,5,4]
+\draw[brandD!60, line width=1.8pt, line cap=round]
+    (\colA,\Rfour) -- (\colB,\Rfour)
+    -- (\colC,\Rsix) -- (\colD,\Rseven) -- (\colE,\Rfive)
+    -- (\colF,\Rfour);
+
+% Imai: secblue  [7,7,7,5,3,2]
+\draw[secblue, line width=1.8pt, line cap=round]
+    (\colA,\Rseven) -- (\colB,\Rseven)
+    -- (\colC,\Rseven) -- (\colD,\Rfive) -- (\colE,\Rthree)
+    -- (\colF,\Rtwo);
+
+% Kamino: brandD  [1,2,2,3,2,3]
+\draw[brandD, line width=1.8pt, line cap=round]
+    (\colA,\Rone) -- (\colB,\Rtwo)
+    -- (\colC,\Rtwo) -- (\colD,\Rthree) -- (\colE,\Rtwo)
+    -- (\colF,\Rthree);
+
+% Kuroda: keydark  [3,3,1,1,1,1]
+\draw[keydark, line width=1.8pt, line cap=round]
+    (\colA,\Rthree) -- (\colB,\Rthree)
+    -- (\colC,\Rone) -- (\colD,\Rone) -- (\colE,\Rone)
+    -- (\colF,\Rone);
+
+% Dots
+\foreach \xc/\ry in {
+    \colA/\Rseven, \colB/\Rseven,
+    \colC/\Rseven, \colD/\Rfive, \colE/\Rthree, \colF/\Rtwo}{
+    \fill[secblue] (\xc, \ry) circle (5pt);
+}
+\foreach \xc/\ry in {
+    \colA/\Rtwo, \colB/\Rone,
+    \colC/\Rfive, \colD/\Rfour, \colE/\Rfour, \colF/\Rseven}{
+    \fill[toyo] (\xc, \ry) circle (5pt);
+}
+\foreach \xc/\ry in {
+    \colA/\Rone, \colB/\Rtwo,
+    \colC/\Rtwo, \colD/\Rthree, \colE/\Rtwo, \colF/\Rthree}{
+    \fill[brandD] (\xc, \ry) circle (5pt);
+}
+\foreach \xc/\ry in {
+    \colA/\Rfive, \colB/\Rsix,
+    \colC/\Rfour, \colD/\Rsix, \colE/\Rseven, \colF/\Rfive}{
+    \fill[josai] (\xc, \ry) circle (5pt);
+}
+\foreach \xc/\ry in {
+    \colA/\Rsix, \colB/\Rfive,
+    \colC/\Rthree, \colD/\Rtwo, \colE/\Rsix, \colF/\Rsix}{
+    \fill[josai!70] (\xc, \ry) circle (5pt);
+}
+\foreach \xc/\ry in {
+    \colA/\Rfour, \colB/\Rfour,
+    \colC/\Rsix, \colD/\Rseven, \colE/\Rfive, \colF/\Rfour}{
+    \fill[brandD!60] (\xc, \ry) circle (5pt);
+}
+\foreach \xc/\ry in {
+    \colA/\Rthree, \colB/\Rthree,
+    \colC/\Rone, \colD/\Rone, \colE/\Rone, \colF/\Rone}{
+    \fill[keydark] (\xc, \ry) circle (5pt);
+}
+
+% Name tags
+\node[tagR, color=secblue,  fill=secblue!12]  at ({\colF+0.2}, \Rtwo)
+    {今井正人 \quad\tiny 1{:}08{:}54\, (等效) };
+\node[tagR, color=toyo, fill=keydark!8] at ({\colF+0.2}, \Rseven)
+    {柏原龙二 \quad\tiny 1{:}09{:}29\, (等效) };
+\node[tagR, color=brandD,   fill=brand!12]    at ({\colF+0.2}, \Rthree)
+    {神野大地 \quad\tiny 1{:}09{:}10\, (等效) };
+\node[tagR, color=josai, fill=josai!12] at ({\colF+0.2}, \Rfive)
+    {山本唯翔 \quad\tiny 1{:}09{:}14};
+\node[tagR, color=josai!70, fill=josai!8] at ({\colF+0.2}, \Rsix)
+    {斋藤将也 \quad\tiny 1{:}09{:}28};
+\node[tagR, color=brandD!60, fill=brandD!8]   at ({\colF+0.2}, \Rfour)
+    {若林宏树 \quad\tiny 1{:}09{:}11};
+\node[tagR, color=keydark,  fill=keybg]       at ({\colF+0.2}, \Rone)
+    {黒田朝日 \quad\tiny 1{:}07{:}16};
+
+\end{tikzpicture}
+\caption{候选山神及等效成绩不劣于候选山神的选手在等效现行赛道各计时点排名变化图. }
+\label{fig:rankprofile}
+\end{figure}
+
+% \begin{NoteBox}[解读须谨慎]
+% 需要指出的是，本方法对神野大地和柏原龙二的换算结果可能存在系统性低估——他们征战的赛道本就更长. 
+
+% % 本文所做的等效时间分析，并不试图就任何选手是否应得或愧于山神之名作出判断. 它只是在种种假设成立的前提下，提供一套明确的跨世代成绩比对方法，供有兴趣的读者自行判断. 
+% \end{NoteBox}
+
+\subsection{与核心上坡路段配速排名的比较}
+
+核心上坡路段的用时亦常作为山神认定的参考依据. 下表列出各选手在大平台至芦之汤约8.8公里陡坡路段的成绩——该路段在各世代赛道中路线完全重合，可直接跨世代比较而无需换算. 5位候选山神在该段的排名与分段配速对齐法所得排名高度一致 (Spearman 秩相关系数 $\rho=0.90$) ，佐证了本文所用分段配速对齐法的合理性.
+
+\begin{table}[H]
+\centering
+\caption{核心上坡路段候选山神及等效成绩不劣于候选山神的选手成绩比较}
+\label{tab:climb}
+\renewcommand{\arraystretch}{1.35}
+\small
+\begin{tabular}{@{}cllcccc@{}}
+\toprule
+\textbf{名次} & \textbf{选手} & \textbf{年份} & \textbf{距离} & \textbf{上坡用时} & \textbf{配速/km} & \textbf{世代} \\
+\midrule
+1 & 黒田朝日 & 2026年 (第102届)  & 8.8\,km & 30:41 & 3:29 & 第93届- \\
+2 & 今井正人 & 2005年 (第81届)   & 8.8\,km & 31:12 & 3:33 & 第81届 \\
+3 & 斋藤将也 & 2023年 (第99届)   & 8.8\,km & 31:25 & 3:34 & 第93届- \\
+4 & 神野大地 & 2015年 (第91届)   & 8.8\,km & 31:26 & 3:34 & 第91--92届 \\
+5 & 山本唯翔 & 2024年 (第100届)  & 8.8\,km & 31:31 & 3:35 & 第93届- \\
+6 & 柏原龙二 & 2012年 (第88届)   & 8.8\,km & 31:42 & 3:36 & 第82--90届 \\
+7 & 若林宏树 & 2025年 (第101届)  & 8.8\,km & 31:54 & 3:37 & 第93届- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{讨论}
+
+本文使用五区选手分段计时点数据，构建了一套跨世代成绩换算方法. 换算结果显示，黒田朝日 (1:07:16) 一枝独秀；其后依次为今井正人 (等效1:08:54) 、神野大地 (等效1:09:10) 、若林宏树 (1:09:11) 、柏原龙二 (等效1:09:29). 除此之外，山本唯翔 (1:09:14) 与斋藤将也 (1:09:28) 是第93届起仅有的成绩超过某位候选山神的两位选手.
+
+本方法的根本缺陷在于，未能消除现行赛道所删减的2.4公里平坦路段对不同世代选手的差异影响，这对神野大地和柏原龙二不利. 引入配速衰减模型或可部分弥补这一缺陷，然而本文认为，个体间衰减规律的差异并不显著小于选手之间的能力差异，统一套用某一衰减模型反而可能引入新的偏差；若进一步考虑坡度对衰减的影响，则需引入更多难以验证的假设，未必能使结果更为可信. 加之山神的认定本就带有相当的主观色彩，本文不试图就任何选手是否当得山神之名作出判断，而只希望使用一套简单明确的等效方法，为相关讨论留下一份有据可查的参照. 
+
+% \newpage
+\section{数据与代码可用性}
+本文使用的数据均来自公开渠道，具体来源详见参考文献. 相关分析代码及文章源码可在GitHub仓库\texttt{chstellar/hakone5ku}获取. %\url{https://github.com/chstellar/hakone5ku} 
+
+\section{AI使用声明}
+本文撰写过程中，使用了Claude Opus 4.7进行信息检索、Claude Sonnet 4.6进行代码编写与文本润色. 文本大纲、数据分析方法与最终结论均由作者独立构思与验证. AI工具仅作为辅助信息处理与表达的工具使用，未对分析结果产生实质性影响. 作者对本文内容的准确性与完整性负责.
+
+\begin{thebibliography}{99}
+
+\bibitem{hochi2025}
+报知新闻 (スポーツ報知) . 
+\textit{青山学院大学若林宏树与第四代山神称号失之交臂} (青学大の若林、あと一歩で「４代目山の神」襲名ならず) . 
+2025年1月2日. 访问日期：2026年4月26日. 
+%\url{https://hochi.news/articles/20250102-OHT1T51180.html}
+
+\bibitem{hakonesaijo}
+HakoneSaijo. 
+\textit{箱根驿传各区分段计时成绩 (箱根駅伝区間測定点別成績)}. \\
+第81届：2005年1月10日. 访问日期：2026年4月26日. %\url{http://hakonesaijo.web.fc2.com/81-5ku.htm} \\
+第88届：2012年1月11日. 访问日期：2026年4月26日. %\url{http://hakonesaijo.web.fc2.com/88-5ku.htm} \\
+第91届：2015年1月6日. 访问日期：2026年4月26日. %\url{http://hakonesaijo.web.fc2.com/91-5ku.htm} \\
+第101届：2025年1月17日. 访问日期：2026年4月26日. %\url{https://hakonesaijo.sakura.ne.jp/101-5ku.htm} \\
+第102届：2026年1月12日. 访问日期：2026年4月26日. %\url{https://hakonesaijo.sakura.ne.jp/102-5ku.htm}
+
+\bibitem{waseda}
+WasedaWillWin. 
+\textit{第81届大会主要规则变更 (第81回大会　主なルール変更点) }. 
+2004年12月26日. 访问日期：2026年4月26日. 
+%\url{https://archive.wasedawillwin.com/special/041226_ekiden/rule.html}
+
+\bibitem{kgrr2014a}
+关东学生田径竞技联盟 (関東学生陸上競技連盟).
+\textit{关于东京—箱根往返大学驿传竞走赛道部分变更所致记录处理事宜 (東京箱根間往復大学駅伝競走における競走路一部変更に伴う記録の取り扱いにつて)}. 
+July 28, 2014. Accessed on April 26, 2026.
+%\url{https://www.kgrr.org/event/2014/kgrr/91-hakone/91hakone_kirokunotoriatukai.pdf}
+
+\bibitem{hochi2014}
+报知新闻 (スポーツ報知) . 
+\textit{五区标志性山路赛道延长20米！历代成绩改为"参考记录" (名物の５区山上りコース２０メートル延長！歴代記録は「参考」扱いに) }. 
+2014年7月28日. 访问日期：2026年4月26日. 
+%\url{https://web.archive.org/web/20150102084422/http://www.hochi.co.jp/event/sports/20140728-OHT1T50194.html}
+
+\bibitem{kgrr2014b}
+关东学生田径竞技联盟 (関東学生陸上競技連盟) . 
+\textit{关于东京—箱根往返大学驿传竞走赛道部分变更所致距离调整及相关记录处理事宜 (東京箱根間往復大学駅伝競走における距離変更とそれに伴う記録の取り扱いについて)}. 
+2014年10月8日. 访问日期：2026年4月26日. 
+%\url{https://www.kgrr.org/event/2014/kgrr/91-hakone/hakoneekiden_kyorihenkou.pdf}
+
+\bibitem{kgrr2016}
+关东学生田径竞技联盟 (関東学生陸上競技連盟) . 
+\textit{关于东京—箱根大学驿传第四、五区区段距离变更及中继站调整事宜 (東京箱根間往復大学駅伝競走第4区第5区の間距離変更とそれに伴う中継所について)}. 
+2016年2月25日. 访问日期：2026年4月26日. 
+%\url{https://www.kgrr.org/event/2016/kgrr/93hakone_ekiden/hakone_ekiden4ku5ku_hennkou.pdf}
+
+\end{thebibliography}
+
+% \newpage
+\section{附录：候选山神分段数据}
+\label{sec:splits}
+
+\subsection{今井正人 --- 第81届 (2005年) }
+
+赛道：20.9公里. 官方成绩：\textbf{1:09:12}. 世代纪录. 
+
+现行赛道等效成绩：\textbf{1:08:54}. 等效时间计算式：\[t^{(\text{eq})} = t_1^{(\text{old})} + t_2^{(\text{old})} + t_3^{(\text{old})} + \frac{5.0}{5.1}t_4^{(\text{old})}.\]
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.25}
+\small
+\begin{tabular}{@{}lcccc|cccc@{}}
+\toprule
+\multirow{2}{*}{\textbf{路段}} & \multicolumn{4}{c|}{\textbf{实际 (20.9\,km) }} & \multicolumn{4}{c}{\textbf{等效 (20.8\,km) }} \\
+\cmidrule(lr){2-5} \cmidrule(lr){6-9}
+& \textbf{距离} & \textbf{累计时间} & \textbf{分段} & \textbf{配速/km} & \textbf{距离} & \textbf{累计时间} & \textbf{分段} & \textbf{配速/km} \\
+\midrule
+起点 $\to$ 函岭洞门 & --- & --- & --- & --- & --- & --- & --- & --- \\
+$\to$ 大平台   & 7.0\,km & 22:28 & 22:28 & 3:13 & 7.0\,km & 22:28 & 22:28 & 3:13 \\
+$\to$ 小涌园前 & 4.7\,km & 39:14 & 16:46 & 3:34 & 4.7\,km & 39:14 & 16:46 & 3:34 \\
+$\to$ 芦之汤   & 4.1\,km & 53:40 & 14:26 & 3:31 & 4.1\,km & 53:40 & 14:26 & 3:31 \\
+$\to$ 元箱根   & --- & --- & --- & --- & --- & --- & --- & --- \\
+$\to$ 芦之湖   & 5.1\,km & 1:09:12 & 15:32 & 3:03 & 5.0\,km & 1:08:54 & 15:14 & 3:03 \\
+\bottomrule
+\end{tabular}
+% \caption*{\footnotesize 等效时间计算式：$t^{(\text{eq})} = t_1^{(\text{old})} + t_2^{(\text{old})} + t_3^{(\text{old})} + \frac{5.0}{5.1}t_4^{(\text{old})}$，第81届疑未设函岭洞门及元箱根计时点. }
+\end{table}
+
+\subsection{柏原龙二 --- 第88届 (2012年) }
+
+赛道：23.4公里 (实际距离23.2公里) . 官方成绩：\textbf{1:16:39}. 世代纪录. 
+
+现行赛道等效成绩：\textbf{1:09:29}. 等效时间计算式：
+\[t^{(\text{eq})} = \frac{2.6}{5.0}t_1^{(\text{old})} + \frac{4.4}{4.583}t_2^{(\text{old})} + \frac{4.7}{4.6}t_3^{(\text{old})} + \frac{4.1}{4.2}t_4^{(\text{old})} + \frac{2.9}{2.8}t_5^{(\text{old})} + \frac{2.1}{2.0}t_6^{(\text{old})}.\]
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.25}
+\small
+\begin{tabular}{@{}lcccc|cccc@{}}
+\toprule
+\multirow{2}{*}{\textbf{路段}} & \multicolumn{4}{c|}{\textbf{实际 (23.2\,km) }} & \multicolumn{4}{c}{\textbf{等效 (20.8\,km) }} \\
+\cmidrule(lr){2-5} \cmidrule(lr){6-9}
+& \textbf{距离} & \textbf{累计时间} & \textbf{分段} & \textbf{配速/km} & \textbf{距离} & \textbf{累计时间} & \textbf{分段} & \textbf{配速/km} \\
+\midrule
+起点 $\to$ 箱根汤本 & 5.0\,km & 15:06 & 15:06 & 3:01 & 2.6\,km & 7:51 & 7:51 & 3:01 \\
+$\to$ 大平台   & 4.583\,km & 29:34 & 14:28 & 3:09 & 4.4\,km & 21:44 & 13:53 & 3:09 \\
+$\to$ 小涌园前 & 4.6\,km & 46:35 & 17:01 & 3:42 & 4.7\,km & 39:08 & 17:23 & 3:42 \\
+$\to$ 芦之汤   & 4.2\,km & 1:01:15 & 14:40 & 3:30 & 4.1\,km & 53:27 & 14:19 & 3:30 \\
+$\to$ 元箱根   & 2.8\,km & 1:10:02 & 8:47 & 3:08 & 2.9\,km & 1:02:33 & 9:06 & 3:08 \\
+$\to$ 芦之湖   & 2.0\,km & 1:16:39 & 6:37 & 3:18 & 2.1\,km & 1:09:29 & 6:57 & 3:18 \\
+\bottomrule
+\end{tabular}
+% \caption*{\footnotesize 等效时间计算式：$t^{(\text{eq})} = \frac{2.6}{5.0}t_1^{(\text{old})} + \frac{4.4}{4.583}t_2^{(\text{old})} + \frac{4.7}{4.6}t_3^{(\text{old})} + \frac{4.1}{4.2}t_4^{(\text{old})} + \frac{2.9}{2.8}t_5^{(\text{old})} + \frac{2.1}{2.0}t_6^{(\text{old})}$}
+\end{table}
+
+\subsection{神野大地 --- 第91届 (2015年) }
+
+赛道：23.2公里. 官方成绩：\textbf{1:16:15}. 世代纪录. 
+
+现行赛道等效成绩：\textbf{1:09:10}. 等效时间计算式：\[t^{(\text{eq})} = \frac{2.6}{5.0}t_1^{(\text{old})} + \frac{4.4}{4.6}t_2^{(\text{old})} + \frac{4.7}{4.6}t_3^{(\text{old})} + \frac{4.1}{4.2}t_4^{(\text{old})} + \frac{2.9}{2.8}t_5^{(\text{old})} + \frac{2.1}{2.0}t_6^{(\text{old})}.\]
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.25}
+\small
+\begin{tabular}{@{}lcccc|cccc@{}}
+\toprule
+\multirow{2}{*}{\textbf{路段}} & \multicolumn{4}{c|}{\textbf{实际 (23.2\,km) }} & \multicolumn{4}{c}{\textbf{等效 (20.8\,km) }} \\
+\cmidrule(lr){2-5} \cmidrule(lr){6-9}
+& \textbf{距离} & \textbf{累计时间} & \textbf{分段} & \textbf{配速/km} & \textbf{距离} & \textbf{累计时间} & \textbf{分段} & \textbf{配速/km} \\
+\midrule
+起点 $\to$ 箱根汤本 & 5.0\,km & 14:47 & 14:47 & 2:57 & 2.6\,km & 7:41 & 7:41 & 2:57 \\
+$\to$ 大平台   & 4.6\,km & 29:30 & 14:43 & 3:12 & 4.4\,km & 21:46 & 14:05 & 3:12 \\
+$\to$ 小涌园前 & 4.6\,km & 46:16 & 16:46 & 3:39 & 4.7\,km & 38:54 & 17:08 & 3:39 \\
+$\to$ 芦之汤   & 4.2\,km & 1:00:55 & 14:39 & 3:29 & 4.1\,km & 53:12 & 14:18 & 3:29 \\
+$\to$ 元箱根   & 2.8\,km & 1:09:31 & 8:36 & 3:04 & 2.9\,km & 1:02:06 & 8:54 & 3:04 \\
+$\to$ 芦之湖   & 2.0\,km & 1:16:15 & 6:44 & 3:22 & 2.1\,km & 1:09:10 & 7:04 & 3:22 \\
+\bottomrule
+\end{tabular}
+% \caption*{\footnotesize 等效时间计算式：$t^{(\text{eq})} = \frac{2.6}{5.0}t_1^{(\text{old})} + \frac{4.4}{4.6}t_2^{(\text{old})} + \frac{4.7}{4.6}t_3^{(\text{old})} + \frac{4.1}{4.2}t_4^{(\text{old})} + \frac{2.9}{2.8}t_5^{(\text{old})} + \frac{2.1}{2.0}t_6^{(\text{old})}$}
+\end{table}
+
+\subsection{若林宏树 --- 第101届 (2025年) }
+
+赛道：20.8公里. 官方成绩：\textbf{1:09:11}. 前世代纪录. 
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.25}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{路段} & \textbf{距离} & \textbf{累计时间} & \textbf{分段} & \textbf{配速/km} \\
+\midrule
+起点 $\to$ 函岭洞门 & 3.5\,km & 10:36 & 10:36 & 3:02 \\
+$\to$ 大平台   & 3.5\,km & 22:12 & 11:36 & 3:19 \\
+$\to$ 小涌园前 & 4.7\,km & 39:13 & 17:01 & 3:37 \\
+$\to$ 芦之汤   & 4.1\,km & 54:06 & 14:53 & 3:38 \\
+$\to$ 元箱根   & 2.9\,km & 1:02:37 & 8:31 & 2:56 \\
+$\to$ 芦之湖   & 2.1\,km & 1:09:11 & 6:34 & 3:07 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{黒田朝日 --- 第102届 (2026年) }
+
+赛道：20.8公里. 官方成绩：\textbf{1:07:16}. 现行纪录. 
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.25}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{路段} & \textbf{距离} & \textbf{累计时间} & \textbf{分段} & \textbf{配速/km} \\
+\midrule
+起点 $\to$ 函岭洞门 & 3.5\,km & 10:34 & 10:34 & 3:01 \\
+$\to$ 大平台   & 3.5\,km & 21:51 & 11:17 & 3:13 \\
+$\to$ 小涌园前 & 4.7\,km & 38:13 & 16:22 & 3:29 \\
+$\to$ 芦之汤   & 4.1\,km & 52:32 & 14:19 & 3:29 \\
+$\to$ 元箱根   & 2.9\,km & 1:00:58 & 8:26 & 2:54 \\
+$\to$ 芦之湖   & 2.1\,km & 1:07:16 & 6:18 & 3:00 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}
